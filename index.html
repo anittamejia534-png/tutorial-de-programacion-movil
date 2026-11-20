@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial de Programación Móvil</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header>
+<b>📱 Programación Móvil</b>
+<button id="tema">🌓</button>
+<nav>
+<a href="#versiones">Versiones</a><a href="#persistencia">Persistencia</a><a href="#sensores">Sensores</a><a href="#multimedia">Multimedia</a><a href="#servicios">Servicios</a><a href="#librerias">Librerías</a><a href="#depuracion">Depuración</a><a href="#referencias">Referencias</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Tutorial de desarrollo de aplicaciones móviles</h1>
+<p>Toca cada ventana para abrir el subtema.</p>
+</div>
+
+<main>
+
+<!-- ========== TEMA 1 ========== -->
+<section id="versiones" class="t1">
+<div class="banner"><h2>🔀 1. Control de versiones</h2></div>
+
+<details open><summary>Definición</summary>
+<p>Sistema que registra los cambios hechos a los archivos de un proyecto a lo largo del tiempo, permitiendo recuperar versiones anteriores, comparar cambios y trabajar en equipo sin sobrescribir el trabajo de otros.</p>
+<img src="versiones.jpg" alt="Control de versiones">
+</details>
+
+<details><summary>Tipos</summary>
+<ul>
+<li><b>Local (RCS):</b> guarda versiones en el mismo equipo.</li>
+<li><b>Centralizado (CVS, Subversion):</b> un servidor único guarda el historial.</li>
+<li><b>Distribuido (Git, Mercurial):</b> cada usuario tiene una copia completa del repositorio.</li>
+</ul>
+
+</details>
+
+<details><summary>Características, ventajas y desventajas</summary>
+<table>
+<tr><th>Tipo</th><th>Características</th><th>Ventajas</th><th>Desventajas</th></tr>
+<tr><td>Local</td><td>Base de datos en el mismo equipo</td><td>Simple, sin red</td><td>Sin colaboración; riesgo de perder todo</td></tr>
+<tr><td>Centralizado</td><td>Un servidor guarda el historial</td><td>Permisos y administración sencilla</td><td>Punto único de falla; requiere conexión</td></tr>
+<tr><td>Distribuido</td><td>Copia completa en cada usuario</td><td>Trabajo sin conexión, ramas rápidas, respaldo</td><td>Más difícil de aprender; conflictos de fusión</td></tr>
+</table>
+
+</details>
+
+<details><summary>Funcionamiento</summary>
+<ul>
+<li><b>Local:</b> guarda las diferencias de cada archivo.</li>
+<li><b>Centralizado:</b> se actualiza la copia, se edita y se sube el cambio al servidor.</li>
+<li><b>Distribuido:</b> se hace <code>commit</code> local y luego <code>push</code>/<code>pull</code> con el remoto.</li>
+</ul>
+<p>Áreas de Git: <b>directorio de trabajo → staging → repositorio</b>.</p>
+</details>
+
+<details><summary>Rastreo y gestión de cambios</summary>
+<ul>
+<li><b>Commits:</b> cada cambio con autor, fecha y mensaje.</li>
+<li><b>Ramas:</b> líneas de desarrollo paralelas.</li>
+<li><b>Merge:</b> une ramas y resuelve conflictos.</li>
+<li><b>Tags:</b> marcan versiones (v1.0).</li>
+<li><b>Historial:</b> <code>git log</code>, <code>git diff</code>.</li>
+</ul>
+</details>
+
+<details><summary>Ejemplos</summary>
+<pre>git init
+git add .
+git commit -m "Pantalla de login"
+git branch sensores
+git checkout sensores
+git merge sensores
+git push -u origin main</pre>
+</details>
+</section>
+
+<!-- ========== TEMA 2 ========== -->
+<section id="persistencia" class="t2">
+<div class="banner"><h2>💾 2. Persistencia y acceso a datos</h2></div>
+
+<details open><summary>Definición y características</summary>
+<p>Capacidad de una app de conservar sus datos aunque se cierre o se reinicie el dispositivo.</p>
+<ul><li>Durabilidad</li><li>Integridad y consistencia</li><li>Acceso eficiente (consultas)</li><li>Seguridad y privacidad</li><li>Sincronización con servidores</li></ul>
+<img src="persistencia.jpg" alt="persistencia y acceso a datos">
+</details>
+
+<details><summary>Formas de persistencia</summary>
+<ul>
+<li><b>Archivos:</b> almacenamiento interno o externo; SharedPreferences/DataStore, JSON, XML.</li>
+<li><b>Base de datos local:</b> SQLite, funciona sin conexión.</li>
+<li><b>Base de datos remota:</b> servidor (MySQL, Firebase…) consumido con servicios web REST (JSON).</li>
+</ul>
+</details>
+
+<details><summary>Tipos de datos</summary>
+<table>
+<tr><th>Forma</th><th>Datos</th></tr>
+<tr><td>Archivos</td><td>Preferencias, texto, JSON/XML, imágenes, audio, video</td></tr>
+<tr><td>SQLite</td><td>Datos relacionales: INTEGER, REAL, TEXT, BLOB, NULL</td></tr>
+<tr><td>Remota</td><td>Cuentas, transacciones, contenido compartido</td></tr>
+</table>
+</details>
+
+<details><summary>Control de acceso</summary>
+<ul>
+<li><b>Biblioteca de clases:</b> <code>File</code>, <code>SharedPreferences</code>, <code>DataStore</code>.</li>
+<li><b>Clases de SQLite:</b> <code>SQLiteOpenHelper</code>, <code>SQLiteDatabase</code>, <code>Cursor</code>.</li>
+<li><b>ORM:</b> convierte objetos en filas; ejemplos: Room, Core Data, Realm.</li>
+</ul>
+</details>
+
+<details><summary>Autenticación y servicios web</summary>
+<ol>
+<li>El usuario envía sus credenciales por HTTPS.</li>
+<li>El servidor valida y devuelve un token (JWT).</li>
+<li>La app guarda el token de forma segura.</li>
+<li>Cada petición lleva <code>Authorization: Bearer token</code>.</li>
+<li>La app lee la respuesta JSON y maneja errores.</li>
+</ol>
+</details>
+
+<details><summary>Ejemplos</summary>
+<pre>@Entity data class Usuario(@PrimaryKey val id: Int, val nombre: String)
+@Dao interface UsuarioDao {
+  @Insert fun guardar(u: Usuario)
+  @Query("SELECT * FROM Usuario") fun todos(): List&lt;Usuario&gt;
+}</pre>
+</details>
+</section>
+
+<!-- ========== TEMA 3 ========== -->
+<section id="sensores" class="t3">
+<div class="banner"><h2>📡 3. Gestión de sensores</h2></div>
+
+<details open><summary>Definición</summary>
+<p>Los sensores son componentes de hardware que miden magnitudes físicas o del entorno (movimiento, luz, posición…) y entregan los datos a las aplicaciones.</p>
+<img src="gestion.jpg" alt="gestion de sensores">
+</details>
+
+<details><summary>Tipos de sensores</summary>
+<ul>
+<li><b>Movimiento:</b> acelerómetro, giroscopio, contador de pasos.</li>
+<li><b>Posición:</b> GPS, magnetómetro (brújula), proximidad.</li>
+<li><b>Ambientales:</b> luz, barómetro, temperatura, humedad.</li>
+<li><b>Biométricos y otros:</b> huella digital, reconocimiento facial, cámara, micrófono, NFC.</li>
+</ul>
+</details>
+
+<details><summary>Proceso de gestión</summary>
+<ol>
+<li><b>Habilitación:</b> declarar permisos en el manifiesto, pedirlos al usuario y comprobar que el sensor exista.</li>
+<li><b>Obtención:</b> usar <code>SensorManager</code> y registrar un <code>SensorEventListener</code>.</li>
+<li><b>Procesamiento:</b> leer <code>event.values</code>, filtrar ruido y actuar.</li>
+<li><b>Liberación:</b> quitar el registro en <code>onPause()</code> para ahorrar batería.</li>
+</ol>
+</details>
+
+<details><summary>Ejemplo</summary>
+<pre>val sm = getSystemService(SENSOR_SERVICE) as SensorManager
+val acel = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+sm.registerListener(this, acel, SensorManager.SENSOR_DELAY_NORMAL)
+override fun onSensorChanged(e: SensorEvent) { val x = e.values[0] }</pre>
+</details>
+</section>
+
+<!-- ========== TEMA 4 ========== -->
+<section id="multimedia" class="t4">
+<div class="banner"><h2>🎨 4. Uso de recursos multimedia</h2></div>
+
+<details open><summary>Definición</summary>
+<p>Contenidos que combinan texto, imágenes, sonido, video y animaciones para enriquecer la experiencia de la aplicación.</p>
+<img src="uso de recursos.jpg" alt="uso de recursos multimedia">
+</details>
+
+<details><summary>Tipos de recursos</summary>
+<ul>
+<li><b>Imágenes:</b> PNG, JPG, WebP, SVG y vectores.</li>
+<li><b>Audio:</b> MP3, OGG, WAV.</li>
+<li><b>Video:</b> MP4, WebM, streaming.</li>
+<li><b>Animaciones:</b> de propiedades, Lottie, GIF, transiciones.</li>
+<li><b>Elementos visuales dinámicos:</b> gráficos, canvas, vistas personalizadas.</li>
+</ul>
+</details>
+
+<details><summary>Estructura del proyecto</summary>
+<table>
+<tr><th>Carpeta (Android)</th><th>Contenido</th></tr>
+<tr><td><code>res/drawable</code>, <code>res/mipmap</code></td><td>Imágenes, íconos y vectores</td></tr>
+<tr><td><code>res/raw</code></td><td>Audio y video sin procesar</td></tr>
+<tr><td><code>res/anim</code></td><td>Animaciones XML</td></tr>
+<tr><td><code>assets/</code></td><td>Archivos accedidos por ruta</td></tr>
+</table>
+</details>
+
+<details><summary>Componentes de software</summary>
+<ul>
+<li><code>ImageView</code> y librerías como Glide, Coil o Picasso.</li>
+<li><code>MediaPlayer</code>, <code>ExoPlayer</code> y <code>SoundPool</code>.</li>
+<li><code>VideoView</code> y <code>PlayerView</code>.</li>
+<li><code>Animator</code>, <code>MotionLayout</code> y Lottie.</li>
+<li><code>CameraX</code> para fotos y video.</li>
+</ul>
+</details>
+
+<details><summary>Ejemplo</summary>
+<pre>val mp = MediaPlayer.create(this, R.raw.sonido)
+mp.start()</pre>
+</details>
+</section>
+
+<!-- ========== TEMA 5 ========== -->
+<section id="servicios" class="t5">
+<div class="banner"><h2>🔔 5. Servicios y notificaciones</h2></div>
+
+<details open><summary>Definición</summary>
+<p>Los <b>servicios</b> son componentes que trabajan sin interfaz visible. Las <b>notificaciones</b> son mensajes que la app muestra fuera de su pantalla para informar al usuario.</p>
+<img src="servicios.jpg" alt="servicios y notificaciones">
+</details>
+
+<details><summary>Tareas en segundo plano</summary>
+<p>Operaciones que se ejecutan sin interacción del usuario: sincronizar datos, descargar archivos, reproducir música.</p>
+<ul>
+<li><i>Service</i> y <i>Foreground Service</i></li>
+<li><i>WorkManager</i> (tareas diferibles y garantizadas)</li>
+<li>Corrutinas y <i>AlarmManager</i></li>
+</ul>
+<p>Deben cuidar la batería y respetar los límites del sistema.</p>
+</details>
+
+<details><summary>Notificaciones</summary>
+<ul>
+<li>Canales de notificación con nivel de importancia.</li>
+<li>Contenido: título, texto, ícono y acciones.</li>
+<li>Permiso <code>POST_NOTIFICATIONS</code> (Android 13+).</li>
+<li>Notificaciones push con Firebase Cloud Messaging (FCM).</li>
+</ul>
+</details>
+
+<details><summary>Proceso de implementación</summary>
+<ul>
+<li><b>Proveedores de contenido:</b> extender <code>ContentProvider</code>, definir un URI, implementar <code>query/insert/update/delete</code>, declararlo en el manifiesto y consumirlo con <code>ContentResolver</code>.</li>
+<li><b>Tareas en segundo plano:</b> crear un <code>Worker</code>, definir restricciones y programarlo con <code>WorkManager</code>.</li>
+<li><b>Notificaciones:</b> crear el canal, pedir permiso, construir con <code>NotificationCompat.Builder</code> y mostrar con <code>notify()</code>.</li>
+</ul>
+<pre>val n = NotificationCompat.Builder(this, "canal1")
+  .setSmallIcon(R.drawable.ic_bell)
+  .setContentTitle("Hola").setContentText("Nueva notificación").build()
+NotificationManagerCompat.from(this).notify(1, n)</pre>
+</details>
+
+<details><summary>Servicios en la nube</summary>
+<ul>
+<li><b>Firebase:</b> autenticación, base de datos, almacenamiento, notificaciones.</li>
+<li><b>AWS Amplify</b>, <b>Google Cloud</b> y <b>Azure Mobile Apps</b>.</li>
+<li>Modelos: IaaS, PaaS, SaaS y BaaS.</li>
+</ul>
+</details>
+</section>
+
+<!-- ========== TEMA 6 ========== -->
+<section id="librerias" class="t6">
+<div class="banner"><h2>🧰 6. Librerías y toolkits</h2></div>
+
+<details open><summary>¿Qué es una librería y un toolkit?</summary>
+<p><b>Librería:</b> conjunto de funciones o clases reutilizables que tu código invoca para una tarea específica (red, imágenes, JSON).</p>
+<p><b>Toolkit:</b> conjunto amplio de herramientas, componentes y APIs para construir un tipo de aplicación; suele incluir librerías, SDK y utilidades.</p>
+<img src="librerias.jpg" alt="librerias y toolkit?">
+</details>
+
+<details><summary>Librerías especializadas</summary>
+<table>
+<tr><th>Área</th><th>Librerías</th></tr>
+<tr><td>Red</td><td>Retrofit, OkHttp, Volley, Alamofire</td></tr>
+<tr><td>JSON</td><td>Gson, Moshi</td></tr>
+<tr><td>Imágenes</td><td>Glide, Coil, Picasso</td></tr>
+<tr><td>Base de datos</td><td>Room, Realm</td></tr>
+<tr><td>Asincronía</td><td>Corrutinas, RxJava</td></tr>
+<tr><td>Pruebas</td><td>JUnit, Espresso, Mockito</td></tr>
+</table>
+</details>
+
+<details><summary>Toolkits para móviles</summary>
+<table>
+<tr><th>Toolkit</th><th>Descripción</th></tr>
+<tr><td>Android SDK + Jetpack</td><td>Nativo Android (Kotlin/Java)</td></tr>
+<tr><td>iOS SDK</td><td>Nativo Apple (Swift, SwiftUI)</td></tr>
+<tr><td>Flutter</td><td>Multiplataforma con Dart</td></tr>
+<tr><td>React Native</td><td>Multiplataforma con JavaScript</td></tr>
+<tr><td>.NET MAUI</td><td>Multiplataforma con C#</td></tr>
+<tr><td>Ionic / Cordova</td><td>Híbrido con tecnologías web</td></tr>
+</table>
+<p><b>Diferencia:</b> los nativos dan más rendimiento y acceso al hardware; los multiplataforma reutilizan código y cuestan menos.</p>
+</details>
+</section>
+
+<!-- ========== TEMA 7 ========== -->
+<section id="depuracion" class="t7">
+<div class="banner"><h2>🐞 7. Depuración y seguridad</h2></div>
+
+<details open><summary>Definición</summary>
+<p><b>Depuración:</b> proceso de encontrar, analizar y corregir errores (bugs) del software.</p>
+<p><b>Seguridad:</b> prácticas para proteger datos, código y usuarios frente a accesos no autorizados y ataques.</p>
+<img src="depuracion.jpg" alt="depuracion y seguridad">
+</details>
+
+<details><summary>Herramientas de depuración</summary>
+<ul>
+<li><b>Debugger:</b> puntos de interrupción y ejecución paso a paso.</li>
+<li><b>Logcat:</b> registro de mensajes (<code>Log.d</code>, <code>Log.e</code>).</li>
+<li><b>Layout Inspector:</b> revisa la jerarquía de la interfaz.</li>
+<li><b>Profiler:</b> CPU, memoria, red y energía.</li>
+<li><b>Emulador (AVD)</b> y depuración por USB/ADB.</li>
+<li><b>Lint:</b> análisis estático de código.</li>
+</ul>
+</details>
+
+<details><summary>Buenas prácticas de seguridad</summary>
+<ul>
+<li>Pedir solo los permisos necesarios.</li>
+<li>Usar HTTPS y validar certificados.</li>
+<li>Cifrar datos sensibles.</li>
+<li>No guardar contraseñas ni llaves en el código.</li>
+<li>Ofuscar con R8/ProGuard y validar entradas.</li>
+</ul>
+</details>
+
+<details><summary>Ejemplo</summary>
+<pre>Log.d("LOGIN", "Usuario: $nombre")</pre>
+</details>
+</section>
+
+<!-- ========== REFERENCIAS ========== -->
+<section id="referencias" class="t8">
+<div class="banner"><h2>📖 Referencias</h2></div>
+<details open><summary>Fuentes consultadas</summary>
+<ul>
+<li>Android Developers: <a href="https://developer.android.com/docs">developer.android.com/docs</a></li>
+<li>Pro Git: <a href="https://git-scm.com/book/es/v2">git-scm.com/book/es/v2</a></li>
+<li>Apple Developer: <a href="https://developer.apple.com/documentation">developer.apple.com/documentation</a></li>
+<li>Firebase: <a href="https://firebase.google.com/docs">firebase.google.com/docs</a></li>
+<li>Flutter: <a href="https://docs.flutter.dev">docs.flutter.dev</a></li>
+<li>SQLite: <a href="https://www.sqlite.org/docs.html">sqlite.org/docs.html</a></li>
+</ul>
+</details>
+</section>
+
+</main>
+<footer>Tutorial de Programación Móvil</footer>
+<button id="top">↑</button>
+<script src="js/script.js"></script>
+</body>
+</html>
